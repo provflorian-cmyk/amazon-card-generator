@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="112" fill="#09090c"/>
+<rect x="36" y="36" width="440" height="440" rx="92" fill="#211016" stroke="#ff4053" stroke-width="12"/>
+<path d="M142 160h228v42H142zm0 75h228v42H142zm0 75h150v42H142z" fill="#ff4053"/>
+<text x="256" y="430" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="54" fill="#fff">ACG</text>
+</svg>
