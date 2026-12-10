@@ -1,0 +1,9 @@
+{
+  "name": "amazon-card-generator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Générateur de cartes produits avec saisie manuelle et connecteur Amazon API à configurer",
+  "main": "api/server.js",
+  "scripts": { "start": "node api/server.js" },
+  "dependencies": { "express": "^4.21.2" }
+}

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#09090c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Card Generator">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/assets/app-icon.svg">
+  <meta name="description" content="Générateur de cartes produits personnalisables.">
+  <title>Amazon Card Generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Amazon Card Generator, accueil">
+        <span class="brand-mark">AC</span>
+        <span>AMAZON <b>CARD</b> GENERATOR</span>
+      </a>
+      <span class="status"><i></i> WORKSPACE READY</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">PRODUCT CREATION STUDIO</p>
+          <h1>Crée tes cartes <span>produits.</span></h1>
+          <p class="subhead">Renseigne un produit manuellement ou prépare une recherche via l’API officielle Amazon.</p>
+        </div>
+        <div class="hero-chip">VERSION 1.0</div>
+      </section>
+
+      <nav class="mode-tabs" aria-label="Mode de création">
+        <button class="tab active" data-mode="manual" type="button">✎ Saisie manuelle</button>
+        <button class="tab" data-mode="api" type="button">↗ Import API</button>
+      </nav>
+
+      <section class="workspace">
+        <aside class="panel editor">
+          <div class="panel-heading">
+            <div><p class="eyebrow">CONFIGURATION</p><h2 id="form-title">Détails du produit</h2></div>
+            <span class="step">01 / 02</span>
+          </div>
+
+          <form id="product-form">
+            <div id="manual-fields">
+              <label>Nom du produit<input id="name" maxlength="110" placeholder="Ex. Casque sans fil" required></label>
+              <label>URL de l’image<input id="image" type="url" placeholder="https://..."></label>
+              <div class="two-col">
+                <label>Prix<input id="price" maxlength="30" placeholder="59,99 €"></label>
+                <label>Ancien prix<input id="old-price" maxlength="30" placeholder="79,99 €"></label>
+              </div>
+              <div class="two-col">
+                <label>Note (sur 5)<input id="rating" type="number" min="0" max="5" step="0.1" placeholder="4.5"></label>
+                <label>Nombre d’avis<input id="reviews" type="number" min="0" step="1" placeholder="128"></label>
+              </div>
+              <label>Description<textarea id="description" rows="3" maxlength="260" placeholder="Quelques mots sur le produit..."></textarea></label>
+              <label>Lien du produit Amazon<input id="url" type="url" placeholder="https://www.amazon.fr/dp/..."></label>
+            </div>
+
+            <div id="api-fields" class="hidden">
+              <div class="notice">
+                <b>Import API officiel</b>
+                <p>Cette fonction nécessite un compte Amazon Partenaires éligible et des identifiants Product Advertising API configurés sur ton serveur. Ne colle jamais tes clés secrètes ici.</p>
+              </div>
+              <label>ASIN du produit<input id="asin" maxlength="10" placeholder="Ex. B0XXXXXXXX"></label>
+              <button class="btn btn-secondary full" id="lookup-btn" type="button">Rechercher via le serveur</button>
+              <p id="api-message" class="helper" role="status">Le serveur API doit être configuré avant de pouvoir importer un produit.</p>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Mettre à jour l’aperçu <span>→</span></button>
+              <button class="btn btn-ghost" id="reset-btn" type="button">Réinitialiser</button>
+            </div>
+          </form>
+        </aside>
+
+        <section class="panel preview-panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">LIVE PREVIEW</p><h2>Aperçu de la carte</h2></div>
+            <span class="preview-dot">LIVE</span>
+          </div>
+          <div class="preview-stage">
+            <article class="product-card" id="product-card">
+              <div class="product-image-wrap">
+                <img id="preview-image" alt="Image du produit" hidden>
+                <div id="image-placeholder" class="image-placeholder"><span>AC</span><small>PRODUCT IMAGE</small></div>
+                <span class="deal-tag" id="deal-tag" hidden>OFFRE</span>
+              </div>
+              <div class="card-content">
+                <p class="card-kicker">PRODUIT SÉLECTIONNÉ</p>
+                <h3 id="preview-name">Nom de ton produit</h3>
+                <p class="rating-line"><span id="preview-stars">☆☆☆☆☆</span> <small id="preview-rating">Pas encore noté</small> <small id="preview-reviews"></small></p>
+                <p class="description" id="preview-description">La description de ton produit apparaîtra ici.</p>
+                <div class="price-row"><strong id="preview-price">—</strong><del id="preview-old-price" hidden></del></div>
+                <a class="amazon-button" id="preview-link" href="#" target="_blank" rel="noopener noreferrer">Voir sur Amazon <span>↗</span></a>
+                <p class="disclaimer">Prix et disponibilité susceptibles de changer sur Amazon.</p>
+              </div>
+            </article>
+          </div>
+          <div class="preview-actions">
+            <button class="btn btn-primary" id="export-btn" type="button">Exporter en PNG</button>
+            <button class="btn btn-secondary" id="copy-btn" type="button">Copier les données</button>
+          </div>
+          <p class="helper" id="export-message" role="status">L’export crée une image de la carte affichée.</p>
+        </section>
+      </section>
+      <footer>Outil indépendant de création de cartes. Amazon et son logo sont des marques de Amazon.com, Inc. ou de ses affiliés.</footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+  <script>
+    if ("serviceWorker" in navigator && location.protocol === "https:") {
+      window.addEventListener("load", () => navigator.serviceWorker.register("/service-worker.js").catch(() => {}));
+    }
+  </script>
+</body>
+</html>

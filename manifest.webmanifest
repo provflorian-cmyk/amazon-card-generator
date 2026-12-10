@@ -1,0 +1,17 @@
+{
+  "name": "Amazon Card Generator",
+  "short_name": "Card Generator",
+  "description": "Crée et personnalise des cartes produits.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#09090c",
+  "theme_color": "#09090c",
+  "icons": [
+    {
+      "src": "/assets/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
